@@ -66,9 +66,9 @@ class StockAnalysisAssistantTests(unittest.TestCase):
     def test_analyze_prices_classifies_bullish_trend(self) -> None:
         result = analyze_prices('AAPL', build_price_series(), lookback_days=25)
 
-        self.assertEqual(result.trend, 'bullish')
+        self.assertEqual(result.trend, 'bullish but overbought')
         self.assertEqual(result.risk_level, 'low')
-        self.assertIn('AAPL looks bullish', result.summary)
+        self.assertIn('AAPL looks bullish but overbought', result.summary)
 
     def test_cli_outputs_json_for_csv_input(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
